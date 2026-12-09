@@ -23,10 +23,13 @@
     .countdown-item { flex: 1; text-align: center; background: rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 8px 0; }
     .countdown-item .num { font-size: 28px; font-weight: 700; letter-spacing: 1px; }
     .countdown-item .unit { font-size: 12px; opacity: 0.7; }
+    .map-link-card { display: block; background: #e7f0ec; border-radius: 18px; padding: 14px 16px; margin: 16px 0 10px; text-decoration: none; color: #1a3c3f; font-weight: 500; font-size: 14px; transition: 0.2s; border: 1px solid #d0e3db; }
+    .map-link-card:hover { background: #dcebe5; }
+    .map-link-card .link-desc { font-size: 12px; color: #4e6a6e; font-weight: 400; margin-top: 2px; }
     .swipe-hint { text-align: center; font-size: 13px; color: #6d858a; margin: 18px 0 8px; display: flex; align-items: center; justify-content: center; gap: 6px; }
     .map-bar { background: #e7f0ec; border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; margin: 10px 0 24px; font-size: 14px; font-weight: 500; color: #1a3c3f; flex-wrap: wrap; gap: 6px; }
     .map-bar span { background: white; padding: 4px 12px; border-radius: 100px; font-size: 13px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); white-space: nowrap; cursor: pointer; transition: 0.2s; }
-    .map-bar span.active { background: #1b373a; color: white; }
+    .map-bar span:active { background: #1b373a; color: white; }
     .section-title { font-size: 18px; font-weight: 600; color: #0f2e32; margin: 28px 0 16px; display: flex; align-items: center; gap: 6px; border-left: 4px solid #2f7a6b; padding-left: 10px; }
     .confirmed-card { background: #f2f8f6; border-radius: 20px; padding: 16px 16px 14px; margin-bottom: 14px; border: 1px solid #d8e8e2; }
     .confirmed-card .card-head { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; color: #174e45; margin-bottom: 8px; }
@@ -34,6 +37,12 @@
     .confirmed-card .row { display: flex; justify-content: space-between; font-size: 14px; color: #2e5e56; padding: 6px 0; border-bottom: 1px dashed #c8ddd6; }
     .confirmed-card .row:last-child { border-bottom: none; }
     .confirmed-card .note { font-size: 13px; color: #a65e2b; background: #fff2e5; padding: 8px 12px; border-radius: 12px; margin-top: 10px; }
+    .hotel-card { background: #fcfdfc; border-radius: 20px; padding: 16px; margin-bottom: 12px; border: 1px solid #e2eee9; }
+    .hotel-card .hotel-name { font-weight: 700; font-size: 16px; color: #0f3833; display: flex; justify-content: space-between; align-items: center; }
+    .hotel-card .hotel-score { background: #1b373a; color: white; font-size: 12px; padding: 2px 8px; border-radius: 100px; font-weight: 500; }
+    .hotel-card .hotel-tag { font-size: 12px; color: #2f7a6b; background: #e7f2ee; display: inline-block; padding: 2px 8px; border-radius: 6px; margin: 6px 6px 0 0; }
+    .hotel-card .hotel-desc { font-size: 13px; color: #466b65; margin-top: 8px; line-height: 1.5; }
+    .hotel-card .hotel-note { font-size: 12px; color: #a65e2b; background: #fff8ed; padding: 6px 10px; border-radius: 10px; margin-top: 8px; }
     .day-card { background: white; border-radius: 22px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03); border: 1px solid #e9f0ed; margin-bottom: 20px; overflow: hidden; }
     .day-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 16px 10px; border-bottom: 1px solid #e3efea; background: #f8fcfb; cursor: pointer; }
     .day-header .day-label { font-weight: 700; font-size: 17px; color: #0c3833; }
@@ -76,6 +85,7 @@
     <div class="subtitle">南部海岸、佩妮达与乌布之旅</div>
     <div class="author-line"><span class="emoji">🐼</span> 作者：Panda 潘（格式致敬）</div>
   </div>
+
   <div class="countdown-card">
     <div class="label">⏰ 此刻关注 · 下一个行程</div>
     <div class="status">🎉 距离出发还有一段时间，攻略先做起来！</div>
@@ -86,8 +96,16 @@
       <div class="countdown-item"><div class="num" id="seconds">00</div><div class="unit">秒</div></div>
     </div>
   </div>
+
+  <!-- 地图链接板块 -->
+  <a href="https://www.google.com/maps/dir/?api=1&origin=Bandara+Internasional+I+GNgurah+Rai+Bali&destination=Sanur,+Denpasar&travelmode=driving" target="_blank" class="map-link-card">
+    📍 打开 Google 地图查看大致位置
+    <div class="link-desc">机场 → 沙努尔（Day1）· 佩妮达岛（Day2）· 乌布（Day3-4）</div>
+  </a>
+
   <div class="swipe-hint">👇 点击下方标签快速跳转</div>
   <div class="map-bar">
+    <span onclick="jumpTo('stay')">🏨 住宿</span>
     <span onclick="jumpTo('day1')">Day1 抵达</span>
     <span onclick="jumpTo('day2')">Day2 佩妮达</span>
     <span onclick="jumpTo('day3')">Day3 乌布</span>
@@ -96,7 +114,7 @@
 
   <div class="section-title">✅ 已确认 · 机票 / 酒店 / 关键预订</div>
   <div class="confirmed-card">
-    <div class="card-head"><span class="icon">✈️</span> 去程 — 12.24 18:00 抵达巴厘岛</div>
+    <div class="card-head"><span class="icon">✈️</span> 去程 — 12.24 19:55 抵达巴厘岛</div>
     <div class="row"><span>建议提前订好接机，出口举牌最省心</span></div>
   </div>
   <div class="confirmed-card">
@@ -104,19 +122,50 @@
     <div class="row"><span>⚠️ 建议 13:30 从乌布出发，最晚 14:00 前必须上车</span></div>
   </div>
   <div class="confirmed-card">
-    <div class="card-head"><span class="icon">🏨</span> Day1 南部住宿（沙努尔优先）</div>
-    <div class="row"><span>推荐住沙努尔，离佩妮达岛出发码头最近</span></div>
-    <div class="note">⚠️ 如果订不到沙努尔，水明漾/库塔也可，但 Day2 早上需更早出发</div>
-  </div>
-  <div class="confirmed-card">
-    <div class="card-head"><span class="icon">🏨</span> Day2–3 乌布住宿</div>
-    <div class="row"><span>Day3 换住乌布，体验丛林与稻田氛围</span></div>
-    <div class="note">⚠️ 乌布酒店建议选在中心区域附近，方便步行逛吃</div>
-  </div>
-  <div class="confirmed-card">
     <div class="card-head"><span class="icon">🎫</span> 佩妮达岛船票 + 岛上包车 需提前预订</div>
     <div class="row"><span>船票从沙努尔码头出发，约 45–50 分钟船程</span></div>
     <div class="row"><span>岛上必须包车，路况差，摩托车风险高</span></div>
+  </div>
+
+  <!-- ================= 住宿推荐板块 ================= -->
+  <div class="section-title" id="stay">🏨 推荐住宿 · 真实好评 & 位置方便</div>
+
+  <div style="font-size:14px; color:#4e6a6e; margin-bottom:12px;">基于你的行程节奏（Day2 一早去佩妮达、Day3 去乌布），**沙努尔住码头附近**，**乌布住市中心**是最方便的选择。</div>
+
+  <div style="font-weight:600; font-size:15px; color:#0f3833; margin:18px 0 10px;">📍 沙努尔（Day1 住宿 · 离码头近）</div>
+
+  <div class="hotel-card">
+    <div class="hotel-name">格利亚香提套房酒店 Griya Shanti <span class="hotel-score">4.2</span></div>
+    <span class="hotel-tag">距离码头 265 米</span>
+    <span class="hotel-tag">步行几分钟</span>
+    <div class="hotel-desc">2023年开业，设施较新。住客评价“徒步去沙努尔港口就几分钟”“空调很凉快，晚上也很安静”。门口有便利店，赶早船非常方便。</div>
+    <div class="hotel-note">⚠️ 注意：码头区域不能用 Grab 打车，需要走到外面约 300 米才能叫车；建议提前让酒店帮忙叫 Blue Bird 出租车。</div>
+  </div>
+
+  <div class="hotel-card">
+    <div class="hotel-name">沙努尔普莱姆广场酒店 Prime Plaza <span class="hotel-score">4.3</span></div>
+    <span class="hotel-tag">距码头步行约 10 分钟</span>
+    <span class="hotel-tag">泳池大</span>
+    <span class="hotel-tag">早餐丰富</span>
+    <div class="hotel-desc">老牌四星，公区很大、泳池宽敞，早餐选择多。住客反馈“为了坐船才住的这个酒店，离码头很近”。房间设施稍旧但维护尚可，适合过渡一晚。</div>
+  </div>
+
+  <div style="font-weight:600; font-size:15px; color:#0f3833; margin:22px 0 10px;">📍 乌布（Day2–3 住宿 · 市中心）</div>
+
+  <div class="hotel-card">
+    <div class="hotel-name">乌布埃维特尔度假村 The Evitel <span class="hotel-score">4.8</span></div>
+    <span class="hotel-tag">市中心</span>
+    <span class="hotel-tag">近乌布皇宫</span>
+    <span class="hotel-tag">近猴子森林</span>
+    <div class="hotel-desc">住客评价极高：“距离乌布皇宫非常近，购物非常方便”“对面就是 COCO 超市”“距离猴子森林步行几分钟”。天台泳池景观好，性价比高。</div>
+  </div>
+
+  <div class="hotel-card">
+    <div class="hotel-name">乌布乡村酒店 Ubud Village Hotel <span class="hotel-score">4.5</span></div>
+    <span class="hotel-tag">步行 10 分钟到皇宫</span>
+    <span class="hotel-tag">门口超市/餐厅</span>
+    <div class="hotel-desc">“地理位置绝佳，门口超市、餐厅，隔壁就是大名鼎鼎的 Inka Spa”“离乌布皇宫步行 10 分钟”。设施偏旧但环境优美，泳池在深处很漂亮。</div>
+    <div class="hotel-note">⚠️ 部分住客反馈房间采光一般、早餐选择不算多，胜在位置和性价比。</div>
   </div>
 
   <div class="section-title">📅 逐日行程 · 含用车参考</div>
@@ -128,10 +177,10 @@
     </div>
     <div class="day-body">
       <div class="transport-line">🚗 接机（机场→沙努尔）参考 <span class="price">¥100–150</span><br>🧭 当日途经：机场 → 沙努尔酒店 → 附近晚餐</div>
-      <div class="timeline-item"><div class="timeline-time">18:00</div><div class="timeline-desc">落地巴厘岛，办入境、提行李</div></div>
-      <div class="timeline-item"><div class="timeline-time">~19:30</div><div class="timeline-desc">接机前往沙努尔酒店，办理入住</div></div>
+      <div class="timeline-item"><div class="timeline-time">19:55</div><div class="timeline-desc">落地巴厘岛，办入境、提行李</div></div>
+      <div class="timeline-item"><div class="timeline-time">~21:00</div><div class="timeline-desc">接机前往沙努尔酒店，办理入住</div></div>
       <div class="timeline-item"><div class="timeline-time">晚上</div><div class="timeline-desc">酒店附近找家餐厅吃晚饭，早点休息。<strong>明天是全程最累的一天，今晚务必睡好。</strong></div></div>
-      <div class="micro-note">🔒 预案：如果入境排队很久，晚饭就在机场或酒店解决，不安排任何额外活动。</div>
+      <div class="micro-note">🔒 预案：如果入境排队很久，晚饭就在机场或酒店解决。沙努尔码头附近很多店关门较早，建议在机场或酒店先吃点东西。</div>
     </div>
   </div>
 
@@ -185,11 +234,11 @@
 
   <div class="section-title">📋 待办清单</div>
   <div class="checklist">
-    <div class="checklist-item"><input type="checkbox"> 订 Day1 沙努尔酒店（离码头近优先）</div>
-    <div class="checklist-item"><input type="checkbox"> 订 Day2–3 乌布酒店</div>
+    <div class="checklist-item"><input type="checkbox"> 订 Day1 沙努尔酒店（码头附近优先）</div>
+    <div class="checklist-item"><input type="checkbox"> 订 Day2–3 乌布酒店（市中心优先）</div>
     <div class="checklist-item"><input type="checkbox"> 提前订佩妮达岛往返船票（沙努尔码头出发）</div>
-    <div class="checklist-item"><input type="checkbox"> 提前订佩妮达岛包车（岛上必须包车，不要到现场再找）</div>
-    <div class="checklist-item"><input type="checkbox"> 订 Day1 接机</div>
+    <div class="checklist-item"><input type="checkbox"> 提前订佩妮达岛包车（岛上必须包车）</div>
+    <div class="checklist-item"><input type="checkbox"> 订 Day1 接机（19:55 落地）</div>
     <div class="checklist-item"><input type="checkbox"> 订 Day3 沙努尔→乌布包车</div>
     <div class="checklist-item"><input type="checkbox"> 订 Day4 乌布→机场送机</div>
     <div class="checklist-item"><input type="checkbox"> 准备遮肩遮膝服装（圣泉寺需要）</div>
@@ -199,21 +248,20 @@
 
   <div class="section-title">💡 实用贴士</div>
   <div class="tip-list">
-    <div class="tip-item"><span class="emoji">🌧️</span> <strong>12 月是雨季</strong>：巴厘岛 12 月平均降雨 258mm，约 16 天有雨。但通常是<strong>午后短时暴雨</strong>，上午往往晴好。把户外重点放在上午，下午留弹性。</div>
-    <div class="tip-item"><span class="emoji">🚤</span> <strong>佩妮达岛是全程最大的变数</strong>：雨季风浪大，船班可能停航。<strong>不要把它当成“必须完成”的项目</strong>，天气不好就放弃，在南部躺平反而更符合你们“休闲游”的初衷。</div>
-    <div class="tip-item"><span class="emoji">🏝️</span> <strong>精灵坠崖下沙滩要慎重</strong>：台阶陡峭原始，穿拖鞋或裙子非常危险。在观景台拍照已经足够好看，不要勉强。</div>
-    <div class="tip-item"><span class="emoji">🚗</span> <strong>岛上包车是必须的</strong>：佩妮达岛没有公共交通，路况差，摩托车风险高。包车约 ¥200–250/天，司机兼导游，会帮你串路线和找机位。</div>
+    <div class="tip-item"><span class="emoji">🌧️</span> <strong>12 月是雨季</strong>：巴厘岛 12 月降雨频繁，但通常是<strong>午后短时暴雨</strong>，上午往往晴好。把户外重点放在上午，下午留弹性。</div>
+    <div class="tip-item"><span class="emoji">🚤</span> <strong>佩妮达岛是全程最大的变数</strong>：雨季风浪大，船班可能停航。<strong>不要把它当成“必须完成”的项目</strong>，天气不好就放弃。</div>
+    <div class="tip-item"><span class="emoji">🏝️</span> <strong>精灵坠崖下沙滩要慎重</strong>：台阶陡峭原始，穿拖鞋或裙子非常危险。在观景台拍照已经足够好看。</div>
+    <div class="tip-item"><span class="emoji">🚗</span> <strong>沙努尔码头打车注意</strong>：码头区域 Grab 可能受限，建议提前让酒店叫 Blue Bird 出租车，或走到外围再叫车。</div>
     <div class="tip-item"><span class="emoji">👕</span> <strong>寺庙着装</strong>：圣泉寺需要遮肩遮膝，带一条沙龙或长裤。</div>
     <div class="tip-item"><span class="emoji">💵</span> <strong>现金</strong>：佩妮达岛上岛费、小额消费需要现金，备好印尼盾零钱。</div>
-    <div class="tip-item"><span class="emoji">📴</span> <strong>离线保存</strong>：本页无外部依赖，保存后无网也能看。</div>
   </div>
 
   <div class="footer">巴厘岛 4日手册 · 祝你旅途愉快 🌴</div>
 </div>
 
 <script>
-  // 倒计时逻辑（设定为2026年12月24日 18:00:00）
-  const targetDate = new Date("Dec 24, 2026 18:00:00").getTime();
+  // 倒计时逻辑（2026年12月24日 19:55:00）
+  const targetDate = new Date("Dec 24, 2026 19:55:00").getTime();
   setInterval(function() {
     const now = new Date().getTime();
     const distance = targetDate - now;
@@ -235,7 +283,6 @@
     document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
   }, 1000);
 
-  // 折叠/展开功能
   function toggleDay(header) {
     const body = header.nextElementSibling;
     const arrow = header.querySelector('.toggle-arrow');
@@ -248,7 +295,6 @@
     }
   }
 
-  // 点击标签跳转
   function jumpTo(id) {
     document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
   }
