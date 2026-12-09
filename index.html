@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>巴厘岛 4日旅行手册 · 两个女生的休闲游</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background-color: #f9f6f0;
+      color: #1e2b2f;
+      padding: 16px 12px 40px;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      padding: 24px 18px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 装饰 */
+    .deco-leaf {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 48px;
+      opacity: 0.1;
+      transform: rotate(20deg);
+      pointer-events: none;
+    }
+
+    /* 标题区 */
+    .hero {
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .hero .meta {
+      font-size: 14px;
+      color: #5e6f73;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      color: #0b1f23;
+    }
+
+    .hero h1 span {
+      display: block;
+      font-size: 20px;
+      font-weight: 400;
+      color: #4e6a6e;
+      margin-top: 6px;
+    }
+
+    .hero .subtitle {
+      font-size: 16px;
+      color: #4f6b6f;
+      margin-top: 8px;
+      font-weight: 400;
+    }
+
+    .author-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      font-size: 15px;
+      color: #3d5a5e;
+      background: #eef5f3;
+      padding: 10px 14px;
+      border-radius: 100px;
+    }
+
+    .author-line .emoji {
+      font-size: 20px;
+    }
+
+    /* 倒计时卡片 */
+    .countdown-card {
+      background: #1b373a;
+      border-radius: 24px;
+      padding: 20px 18px;
+      color: white;
+      margin-top: 20px;
+      box-shadow: 0 6px 16px rgba(27, 55, 58, 0.2);
+    }
+
+    .countdown-card .label {
+      font-size: 14px;
+      opacity: 0.75;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .countdown-card .status {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .countdown-grid {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .countdown-item {
+      flex: 1;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 8px 0;
+    }
+
+    .countdown-item .num {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .countdown-item .unit {
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    .swipe-hint {
+      text-align: center;
+      font-size: 13px;
+      color: #6d858a;
+      margin: 18px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* 地图栏 */
+    .map-bar {
+      background: #e7f0ec;
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 0 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #1a3c3f;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .map-bar span {
+      background: white;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 13px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      white-space: nowrap;
+    }
+
+    /* 板块通用 */
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #0f2e32;
+      margin: 28px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-left: 4px solid #2f7a6b;
+      padding-left: 10px;
+    }
+
+    /* 确认卡片 */
+    .confirmed-card {
+      background: #f2f8f6;
+      border-radius: 20px;
+      padding: 16px 16px 14px;
+      margin-bottom: 14px;
+      border: 1px solid #d8e8e2;
+    }
+
+    .confirmed-card .card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      color: #174e45;
+      margin-bottom: 8px;
+    }
+
+    .confirmed-card .card-head .icon {
+      font-size: 20px;
+    }
+
+    .confirmed-card .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #2e5e56;
+      padding: 6px 0;
+      border-bottom: 1px dashed #c8ddd6;
+    }
+
+    .confirmed-card .row:last-child {
+      border-bottom: none;
+    }
+
+    .confirmed-card .note {
+      font-size: 13px;
+      color: #a65e2b;
+      background: #fff2e5;
+      padding: 8px 12px;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    .highlight-note {
+      font-size: 13px;
+      color: #a65e2b;
+      background: #fff2e5;
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin: 8px 0 4px;
+    }
+
+    /* 逐日行程 */
+    .day-card {
+      background: white;
+      border-radius: 22px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+      border: 1px solid #e9f0ed;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 16px 10px;
+      border-bottom: 1px solid #e3efea;
+      background: #f8fcfb;
+    }
+
+    .day-header .day-label {
+      font-weight: 700;
+      font-size: 17px;
+      color: #0c3833;
+    }
+
+    .day-header .day-sub {
+      font-size: 13px;
+      color: #547772;
+      font-weight: 400;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .day-header .toggle-arrow {
+      font-size: 20px;
+      color: #7b9c95;
+      transition: transform 0.2s;
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 8px;
+    }
+
+    .day-body {
+      padding: 14px 16px 18px;
+      font-size: 14px;
+      color: #1f3d3a;
+      display: block;
+    }
+
+    .day-body.collapsed {
+      display: none;
+    }
+
+    .transport-line {
+      background: #f0f7f4;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #245e54;
+    }
+
+    .transport-line .price {
+      font-weight: 600;
+      color: #125c4f;
+    }
+
+    .timeline-item {
+      display: flex;
+      margin-bottom: 12px;
+    }
+
+    .timeline-time {
+      min-width: 70px;
+      font-weight: 600;
+      color: #2e6b60;
+      font-size: 14px;
+    }
+
+    .timeline-desc {
+      flex: 1;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #1f3d3a;
+    }
+
+    .timeline-desc .alert {
+      color: #b64e1a;
+      font-weight: 500;
+    }
+
+    .micro-note {
+      background: #fef9ed;
+      border-left: 3px solid #f5b042;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #7a5c1e;
+      margin-top: 12px;
+    }
+
+    .compass {
+      display: inline-block;
+      font-size: 14px;
+      background: #e8f2ee;
+      padding: 2px 10px;
+      border-radius: 100px;
+      color: #1b5a4e;
+      margin-bottom: 8px;
+    }
+
+    /* 待办清单 */
+    .checklist {
+      background: #f4faf8;
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin: 16px 0 10px;
+      border: 1px solid #d9eae3;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 0;
+      font-size: 14px;
+      color: #1c423d;
+      border-bottom: 1px dashed #c7ddd5;
+    }
+
+    .checklist-item:last-child {
+      border-bottom: none;
+    }
+
+    .checklist-item input {
+      margin-top: 3px;
+      accent-color: #2f7a6b;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* 贴士 */
+    .tip-list {
+      background: #f9fdfc;
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid #deeee7;
+    }
+
+    .tip-item {
+      display: flex;
+      gap: 10px;
+      font-size: 14px;
+      padding: 6px 0;
+      color: #1f3d3a;
+    }
+
+    .tip-item .emoji {
+      font-size: 18px;
+      flex-shrink: 0;
+      width: 26px;
+    }
+
+    /* 底部 */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #7a9b94;
+      margin-top: 32px;
+      border-top: 1px solid #d9e8e2;
+      padding-top: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    /* 响应 */
+    @media (max-width: 400px) {
+      .app {
+        padding: 18px 12px 24px;
+      }
+      .hero h1 {
+        font-size: 28px;
+      }
+      .countdown-grid {
+        gap: 6px;
+      }
+      .countdown-item .num {
+        font-size: 22px;
+      }
+      .timeline-time {
+        min-width: 58px;
+        font-size: 13px;
+      }
+      .map-bar {
+        font-size: 12px;
+        padding: 10px 12px;
+      }
+      .map-bar span {
+        font-size: 11px;
+        padding: 3px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="deco-leaf">🌿</div>
+
+  <!-- 头部 -->
+  <div class="hero">
+    <div class="meta">2026.12.24 – 12.27 · 巴厘岛 Bali · 2人</div>
+    <h1>
+      巴厘岛
+      <span>4日旅行手册</span>
+    </h1>
+    <div class="subtitle">南部海岸、佩妮达与乌布之旅</div>
+    <div class="author-line">
+      <span class="emoji">🐼</span> 作者：Panda 潘（格式致敬）
+    </div>
+  </div>
+
+  <!-- 倒计时 / 此刻关注 -->
+  <div class="countdown-card">
+    <div class="label">⏰ 此刻关注 · 下一个行程</div>
+    <div class="status">🎉 距离出发还有一段时间，攻略先做起来！</div>
+    <div class="countdown-grid">
+      <div class="countdown-item">
+        <div class="num">00</div>
+        <div class="unit">天</div>
+      </div>
+      <div class="countdown-item">
+        <div class="num">00</div>
+        <div class="unit">时</div>
+      </div>
+      <div class="countdown-item">
+        <div class="num">00</div>
+        <div class="unit">分</div>
+      </div>
+      <div class="countdown-item">
+        <div class="num">00</div>
+        <div class="unit">秒</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="swipe-hint">← 底部切换板块 · 左右滑动 →</div>
+
+  <!-- 行程总览地图 -->
+  <div class="map-bar">
+    <span style="background: #1b373a; color: white; box-shadow: none;">酒店</span>
+    <span>Day1 抵达</span>
+    <span>Day2 佩妮达岛</span>
+    <span>Day3 乌布</span>
+    <span>Day4 返程</span>
+  </div>
+
+  <!-- ================= 已确认 ================= -->
+  <div class="section-title">✅ 已确认 · 机票 / 酒店 / 关键预订</div>
+
+  <div class="confirmed-card">
+    <div class="card-head"><span class="icon">✈️</span> 去程 — 12.24 18:00 抵达巴厘岛</div>
+    <div class="row"><span>建议提前订好接机，出口举牌最省心</span></div>
+    <div class="note">⚠️ 建议提前订好接机，出口举牌最省心</div>
+  </div>
+
+  <div class="confirmed-card">
+    <div class="card-head"><span class="icon">✈️</span> 返程 — 12.27 17:20 离开巴厘岛</div>
+    <div class="row"><span>⚠️ 建议 13:30 从乌布出发，最晚 14:00 前必须上车</span></div>
+  </div>
+
+  <div class="confirmed-card">
+    <div class="card-head"><span class="icon">🏨</span> Day1 南部住宿（沙努尔优先）</div>
+    <div class="row"><span>推荐住沙努尔，离佩妮达岛出发码头最近</span></div>
+    <div class="note">⚠️ 如果订不到沙努尔，水明漾/库塔也可，但 Day2 早上需更早出发</div>
+  </div>
+
+  <div class="confirmed-card">
+    <div class="card-head"><span class="icon">🏨</span> Day2–3 乌布住宿</div>
+    <div class="row"><span>Day3 换住乌布，体验丛林与稻田氛围</span></div>
+    <div class="note">⚠️ 乌布酒店建议选在中心区域附近，方便步行逛吃</div>
+  </div>
+
+  <div class="confirmed-card">
+    <div class="card-head"><span class="icon">🎫</span> 佩妮达岛船票 + 岛上包车 需提前预订</div>
+    <div class="row"><span>船票从沙努尔码头出发，约 45–50 分钟船程</span></div>
+    <div class="row"><span>岛上必须包车，路况差，摩托车风险高</span></div>
+    <div class="note">👇 底部切到「逐日」查看每天行程与用车参考</div>
+  </div>
+
+  <!-- ================= 逐日行程 ================= -->
+  <div class="section-title">📅 逐日行程 · 含用车参考</div>
+
+  <!-- Day 1 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Day 1 · 12.24 周四</div>
+        <div class="day-sub">抵达日 · 轻松安顿</div>
+      </div>
+      <div class="toggle-arrow" onclick="toggleDay(this)">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="transport-line">
+        🚗 接机（机场→沙努尔）参考 <span class="price">¥100–150</span><br>
+        🧭 当日途经：机场 → 沙努尔酒店 → 附近晚餐
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">18:00</div>
+        <div class="timeline-desc">落地巴厘岛，办入境、提行李</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">~19:30</div>
+        <div class="timeline-desc">接机前往沙努尔酒店，办理入住</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">晚上</div>
+        <div class="timeline-desc">酒店附近找家餐厅吃晚饭，早点休息。<strong>明天是全程最累的一天，今晚务必睡好。</strong></div>
+      </div>
+      <div class="micro-note">🔒 预案：如果入境排队很久，晚饭就在机场或酒店解决，不安排任何额外活动。</div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Day 2 · 12.25 周五</div>
+        <div class="day-sub">佩妮达岛一日游 · 全程最累的一天</div>
+      </div>
+      <div class="toggle-arrow" onclick="toggleDay(this)">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="transport-line">
+        🚗 岛上包车参考 <span class="price">¥200–250/天</span>（含司机兼导游）<br>
+        🚤 往返船票参考 <span class="price">¥100–120/人</span><br>
+        🧭 当日途经：沙努尔码头 → 佩妮达岛 → 精灵坠崖 → 天神浴池 → 破碎沙滩 → 返回沙努尔
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">07:30</div>
+        <div class="timeline-desc">从酒店出发去沙努尔码头（住沙努尔的话很近）</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">08:30</div>
+        <div class="timeline-desc">坐快艇上岛（推荐这班，到岛上光线最好）</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">09:15</div>
+        <div class="timeline-desc">上岛后包车司机接，开始西线</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">上午–下午</div>
+        <div class="timeline-desc">
+          <strong>精灵坠崖 Kelingking Beach</strong>：苹果壁纸同款，顶部拍照即可。<span class="alert">下到沙滩单程 45–60 分钟，台阶极陡，体力一般不建议下</span><br>
+          <strong>天神浴池 Angel's Billabong</strong>：天然火山岩泳池，浪大时不要靠近<br>
+          <strong>破碎沙滩 Broken Beach</strong>：海蚀拱门，俯瞰环形海湾
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">~15:00–16:00</div>
+        <div class="timeline-desc">返回码头，坐船回沙努尔</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">傍晚</div>
+        <div class="timeline-desc">回酒店休息，晚上在沙努尔吃饭。<strong>今天会很累，不要安排其他项目。</strong></div>
+      </div>
+      <div class="micro-note">⚠️ <strong>雨季预警</strong>：12 月是雨季，佩妮达岛船班受天气影响大。如果当天大雨或风浪大，快艇可能停航或非常颠簸，<strong>行程随时可能需要放弃</strong>。早上出发前看天气，不行就改期或取消，安全第一。</div>
+    </div>
+  </div>
+
+  <!-- Day 3 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Day 3 · 12.26 周六</div>
+        <div class="day-sub">南部 → 乌布 · 换酒店 + 轻松逛</div>
+      </div>
+      <div class="toggle-arrow" onclick="toggleDay(this)">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="transport-line">
+        🚗 包车（沙努尔→乌布，含途中景点）参考 <span class="price">¥300–400/天</span><br>
+        🧭 当日途经：沙努尔酒店 → 圣泉寺 → 乌布酒店 → Campuhan Ridge Walk / 乌布市场
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">上午</div>
+        <div class="timeline-desc">睡到自然醒，退房。包车从沙努尔出发去乌布，车程约 1–1.5 小时</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">途中</div>
+        <div class="timeline-desc"><strong>圣泉寺 Tirta Empul</strong>：感受当地人的净化仪式。进寺需遮肩遮膝</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">中午</div>
+        <div class="timeline-desc">到乌布酒店办理入住，附近吃午饭</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">下午</div>
+        <div class="timeline-desc">
+          <strong>选项 A（想走走）</strong>：Campuhan Ridge Walk，山脊徒步单程约 2km，轻松，风景好<br>
+          <strong>选项 B（想躺平）</strong>：直接逛乌布市场，找家咖啡馆坐着
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">晚上</div>
+        <div class="timeline-desc">乌布晚饭，推荐试试脏鸭饭或猪排。早点休息。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 4 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-label">Day 4 · 12.27 周日</div>
+        <div class="day-sub">半天返程 · 17:20 离开</div>
+      </div>
+      <div class="toggle-arrow" onclick="toggleDay(this)">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="transport-line">
+        🚗 乌布→机场送机参考 <span class="price">¥250–350</span><br>
+        🧭 当日途经：乌布酒店 → 机场
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">睡饱</div>
+        <div class="timeline-desc">早餐后收拾行李。<strong>不进任何景点，不赶路。</strong></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">上午</div>
+        <div class="timeline-desc">乌布酒店附近逛逛，买点伴手礼</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">~12:30</div>
+        <div class="timeline-desc">退房，吃个午饭</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">❗13:30</div>
+        <div class="timeline-desc"><strong>从乌布出发去机场</strong>。乌布到机场约 1.5 小时，国际航班建议提前 3 小时到</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">17:20</div>
+        <div class="timeline-desc">起飞回家</div>
+      </div>
+      <div class="micro-note">⚠️ 乌布到机场的路下午可能堵车，<strong>13:30 出发是底线，不能再晚</strong>。</div>
+    </div>
+  </div>
+
+  <!-- ================= 待办清单 ================= -->
+  <div class="section-title">📋 待办清单</div>
+  <div class="checklist">
+    <div class="checklist-item"><input type="checkbox"> 订 Day1 沙努尔酒店（离码头近优先）</div>
+    <div class="checklist-item"><input type="checkbox"> 订 Day2–3 乌布酒店</div>
+    <div class="checklist-item"><input type="checkbox"> 提前订佩妮达岛往返船票（沙努尔码头出发）</div>
+    <div class="checklist-item"><input type="checkbox"> 提前订佩妮达岛包车（岛上必须包车，不要到现场再找）</div>
+    <div class="checklist-item"><input type="checkbox"> 订 Day1 接机</div>
+    <div class="checklist-item"><input type="checkbox"> 订 Day3 沙努尔→乌布包车</div>
+    <div class="checklist-item"><input type="checkbox"> 订 Day4 乌布→机场送机</div>
+    <div class="checklist-item"><input type="checkbox"> 准备遮肩遮膝服装（圣泉寺需要）</div>
+    <div class="checklist-item"><input type="checkbox"> 准备晕船药（佩妮达岛船程可能颠簸）</div>
+    <div class="checklist-item"><input type="checkbox"> 下载离线地图 + 本手册离线保存</div>
+  </div>
+
+  <!-- ================= 实用贴士 ================= -->
+  <div class="section-title">💡 实用贴士</div>
+  <div class="tip-list">
+    <div class="tip-item"><span class="emoji">🌧️</span> <strong>12 月是雨季</strong>：巴厘岛 12 月平均降雨 258mm，约 16 天有雨。但通常是<strong>午后短时暴雨</strong>，上午往往晴好。把户外重点放在上午，下午留弹性。</div>
+    <div class="tip-item"><span class="emoji">🚤</span> <strong>佩妮达岛是全程最大的变数</strong>：雨季风浪大，船班可能停航。<strong>不要把它当成“必须完成”的项目</strong>，天气不好就放弃，在南部躺平反而更符合你们“休闲游”的初衷。</div>
+    <div class="tip-item"><span class="emoji">🏝️</span> <strong>精灵坠崖下沙滩要慎重</strong>：台阶陡峭原始，穿拖鞋或裙子非常危险。在观景台拍照已经足够好看，不要勉强。</div>
+    <div class="tip-item"><span class="emoji">🚗</span> <strong>岛上包车是必须的</strong>：佩妮达岛没有公共交通，路况差，摩托车风险高。包车约 ¥200–250/天，司机兼导游，会帮你串路线和找机位。</div>
+    <div class="tip-item"><span class="emoji">👕</span> <strong>寺庙着装</strong>：圣泉寺需要遮肩遮膝，带一条沙龙或长裤。</div>
+    <div class="tip-item"><span class="emoji">💵</span> <strong>现金</strong>：佩妮达岛上岛费、小额消费需要现金，备好印尼盾零钱。</div>
+    <div class="tip-item"><span class="emoji">📴</span> <strong>离线保存</strong>：本页无外部依赖，保存后无网也能看。</div>
+  </div>
+
+  <!-- 页脚 -->
+  <div class="footer">
+    巴厘岛 4日手册 · by Panda 潘（格式）· 点击地点唤起 Google 导航<br>
+    <span style="opacity: 0.7;">祝你旅途愉快，注意安全 🌴</span>
+  </div>
+</div>
+
+<script>
+  // 折叠/展开每日行程
+  function toggleDay(el) {
+    // 获取当前箭头所在的 day-card
+    const card = el.closest('.day-card');
+    if (!card) return;
+    const body = card.querySelector('.day-body');
+    if (!body) return;
+
+    // 切换 collapsed 类
+    body.classList.toggle('collapsed');
+
+    // 更新箭头方向
+    if (body.classList.contains('collapsed')) {
+      el.textContent = '▸';
+    } else {
+      el.textContent = '▾';
+    }
+  }
+
+  // 初始状态：所有 day-body 展开（已默认展开，不需要额外操作）
+  // 但确保箭头初始为 ▾
+  document.querySelectorAll('.toggle-arrow').forEach(arrow => {
+    const card = arrow.closest('.day-card');
+    const body = card?.querySelector('.day-body');
+    if (body && body.classList.contains('collapsed')) {
+      arrow.textContent = '▸';
+    } else {
+      arrow.textContent = '▾';
+    }
+  });
+</script>
+</body>
+</html>
